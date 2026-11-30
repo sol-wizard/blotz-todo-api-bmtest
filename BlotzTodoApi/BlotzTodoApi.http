@@ -1,0 +1,6 @@
+@BlotzTodoApi_HostAddress = http://localhost:5057
+
+GET {{BlotzTodoApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
