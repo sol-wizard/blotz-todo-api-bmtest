@@ -24,12 +24,20 @@ public class TasksController : ControllerBase
     public IActionResult GetById(int id)
     {
         var task = _tasks.FirstOrDefault(t => t.Id == id);
+        if (task == null)
+        {
+            return NotFound();
+        }
         return Ok(task);
     }
 
     [HttpPost]
     public IActionResult Create(TaskItem task)
     {
+        if (string.IsNullOrWhiteSpace(task.Title))
+        {
+            return BadRequest("Title is required.");
+        }
         task.Id = _tasks.Max(t => t.Id) + 1;
         _tasks.Add(task);
         return Ok(task);
@@ -39,7 +47,11 @@ public class TasksController : ControllerBase
     public IActionResult Update(int id, TaskItem updated)
     {
         var task = _tasks.FirstOrDefault(t => t.Id == id);
-        task!.Title = updated.Title;
+        if (task == null)
+        {
+            return NotFound();
+        }
+        task.Title = updated.Title;
         task.IsDone = updated.IsDone;
         task.DueDate = updated.DueDate;
         return Ok(task);
@@ -49,7 +61,11 @@ public class TasksController : ControllerBase
     public IActionResult Delete(int id)
     {
         var task = _tasks.FirstOrDefault(t => t.Id == id);
-        _tasks.Remove(task!);
+        if (task == null)
+        {
+            return NotFound();
+        }
+        _tasks.Remove(task);
         return Ok();
     }
 }
