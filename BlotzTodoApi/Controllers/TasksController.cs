@@ -1,3 +1,4 @@
+using BlotzTodoApi.Data;
 using BlotzTodoApi.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -5,8 +6,9 @@ namespace BlotzTodoApi.Controllers;
 
 [ApiController]
 [Route("api/tasks")]
-public class TasksController : ControllerBase
+public class TasksController(AppDbContext db) : ControllerBase
 {
+    // GetById, Update and Delete still use this list. Backend Module 2 changes them.
     private static readonly List<TaskItem> _tasks =
     [
         new TaskItem(1, "Buy milk") { Description = "Two bottles, low fat." },
@@ -17,7 +19,7 @@ public class TasksController : ControllerBase
     [HttpGet]
     public IActionResult GetAll()
     {
-        return Ok(_tasks);
+        return Ok(db.Tasks.ToList());
     }
 
     [HttpGet("{id}")]
@@ -38,8 +40,9 @@ public class TasksController : ControllerBase
         {
             return BadRequest("Title is required.");
         }
-        task.Id = _tasks.Max(t => t.Id) + 1;
-        _tasks.Add(task);
+        task.Id = 0;
+        db.Tasks.Add(task);
+        db.SaveChanges();
         return StatusCode(201, task);
     }
 
