@@ -8,6 +8,7 @@ public class TaskItem
     public bool IsDone { get; set; }
     public DateTime? DueDate { get; set; }
     public DateTime CreatedAt { get; set; }
+    public int Priority { get; set; }
 
     public TaskItem()
     {
