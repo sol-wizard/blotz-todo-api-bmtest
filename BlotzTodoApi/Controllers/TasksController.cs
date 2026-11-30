@@ -40,7 +40,7 @@ public class TasksController : ControllerBase
         }
         task.Id = _tasks.Max(t => t.Id) + 1;
         _tasks.Add(task);
-        return Ok(task);
+        return StatusCode(201, task);
     }
 
     [HttpPut("{id}")]
