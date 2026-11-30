@@ -41,6 +41,7 @@ public class TasksController(AppDbContext db) : ControllerBase
             return BadRequest("Title is required.");
         }
         task.Id = 0;
+        task.CreatedAt = DateTime.UtcNow;
         db.Tasks.Add(task);
         db.SaveChanges();
         return StatusCode(201, task);
