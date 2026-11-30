@@ -9,9 +9,9 @@ public class TasksController : ControllerBase
 {
     private static readonly List<TaskItem> _tasks =
     [
-        new TaskItem(1, "Buy milk"),
-        new TaskItem(2, "Finish homework") { IsDone = true },
-        new TaskItem(3, "Call Mum"),
+        new TaskItem(1, "Buy milk") { Description = "Two bottles, low fat." },
+        new TaskItem(2, "Finish homework") { IsDone = true, Description = "Maths pages 10 to 12." },
+        new TaskItem(3, "Call Mum") { Description = "Ask about the weekend." },
     ];
 
     [HttpGet]
@@ -52,6 +52,7 @@ public class TasksController : ControllerBase
             return NotFound();
         }
         task.Title = updated.Title;
+        task.Description = updated.Description;
         task.IsDone = updated.IsDone;
         task.DueDate = updated.DueDate;
         return Ok(task);
